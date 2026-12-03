@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover the Bachelor of Secondary Education Major in English at the University of Camarines Norte.">
+  <title>BSEd-English | University of Camarines Norte</title>
+  <style>
+    :root {
+      --purple: #32145e;
+      --purple-mid: #6036a0;
+      --lavender: #b99ae8;
+      --pale: #f3eef9;
+      --ink: #241735;
+      --muted: #655b70;
+      --white: #fff;
+      --shadow: 0 14px 38px rgba(50, 20, 94, .12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fbf9fd;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(50, 20, 94, .97);
+      color: var(--white);
+      box-shadow: 0 5px 22px rgba(25, 8, 48, .18);
+      backdrop-filter: blur(12px);
+    }
+    .header-inner {
+      width: min(1160px, calc(100% - 40px));
+      min-height: 84px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 240px;
+    }
+    .logo-pair { display: flex; align-items: center; gap: 7px; }
+    .logo-slot {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--purple);
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.1;
+      padding: 4px;
+    }
+    .logo-slot img { width: 100%; height: 100%; object-fit: contain; }
+    .identity-copy strong {
+      display: block;
+      font-size: 13px;
+      letter-spacing: .045em;
+      line-height: 1.25;
+    }
+    .identity-copy span {
+      display: block;
+      margin-top: 4px;
+      color: #dfd0f3;
+      font-size: 11px;
+      letter-spacing: .11em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      padding: 9px 11px;
+      border-radius: 999px;
+      color: #f4edfc;
+      font-size: 12px;
+      font-weight: 650;
+      transition: background .2s ease, color .2s ease;
+    }
+    .nav-links a:hover, .nav-links a[aria-current="page"] {
+      color: var(--purple);
+      background: #fff;
+    }
+    .menu-toggle {
+      display: none;
+      border: 1px solid rgba(255,255,255,.35);
+      color: #fff;
+      background: transparent;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 590px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        linear-gradient(90deg, rgba(35, 12, 67, .94) 0%, rgba(50, 20, 94, .82) 48%, rgba(50, 20, 94, .42) 100%),
+        linear-gradient(135deg, #32145e, #7651a5 60%, #b99ae8);
+    }
+    /* Replace images/ucn-campus.jpg with the campus photo supplied for the project. */
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -2;
+      inset: 0;
+      background-image: url("images/ucn-campus.jpg");
+      background-size: cover;
+      background-position: center 48%;
+      opacity: .8;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(35,12,67,.96), rgba(50,20,94,.78) 54%, rgba(50,20,94,.3));
+    }
+    .hero-inner {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 88px 0 100px;
+      color: #fff;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      color: #e5d8f6;
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 30px;
+      height: 2px;
+      background: var(--lavender);
+    }
+    h1 {
+      max-width: 850px;
+      margin: 0;
+      font-size: clamp(36px, 5.4vw, 66px);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+    }
+    .hero h1 span { color: #d8c2f4; }
+    .hero-description {
+      max-width: 660px;
+      margin: 24px 0 30px;
+      color: #f0e9f8;
+      font-size: clamp(16px, 1.8vw, 19px);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 48px;
+      padding: 12px 22px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 750;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: #fff; color: var(--purple); }
+    .button-outline { border-color: rgba(255,255,255,.65); color: #fff; }
+    .button-outline:hover { background: rgba(255,255,255,.12); }
+
+    .intro-wrap {
+      width: min(1100px, calc(100% - 40px));
+      margin: -48px auto 0;
+      position: relative;
+      z-index: 2;
+    }
+    .intro-card {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 28px;
+      align-items: center;
+      padding: 34px 38px;
+      border: 1px solid #eee6f7;
+      border-radius: var(--radius);
+      background: #fff;
+      box-shadow: var(--shadow);
+    }
+    .section-kicker {
+      margin: 0 0 8px;
+      color: var(--purple-mid);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 0 0 13px;
+      color: var(--purple);
+      font-size: clamp(25px, 3vw, 34px);
+      line-height: 1.2;
+      letter-spacing: -.025em;
+    }
+    .intro-card p { margin: 0; color: var(--muted); }
+    .intro-note {
+      padding: 22px;
+      border-radius: 16px;
+      background: var(--pale);
+      color: var(--purple);
+    }
+    .intro-note strong { display: block; margin-bottom: 5px; font-size: 15px; }
+    .intro-note span { color: #625275; font-size: 13px; }
+
+    .explore {
+      width: min(1160px, calc(100% - 40px));
+      margin: 88px auto 90px;
+    }
+    .section-heading {
+      max-width: 650px;
+      margin-bottom: 28px;
+    }
+    .section-heading p { margin: 0; color: var(--muted); }
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+    .section-card {
+      min-height: 178px;
+      padding: 24px;
+      border: 1px solid #eee6f7;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(50,20,94,.055);
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .section-card:hover {
+      transform: translateY(-4px);
+      border-color: #cdb7e9;
+      box-shadow: var(--shadow);
+    }
+    .card-number {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 14px;
+      border-radius: 11px;
+      background: var(--pale);
+      color: var(--purple-mid);
+      font-size: 12px;
+      font-weight: 850;
+    }
+    .section-card h3 { margin: 0 0 7px; color: var(--purple); font-size: 17px; }
+    .section-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .card-link {
+      display: inline-block;
+      margin-top: 15px;
+      color: var(--purple-mid);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .card-link span { margin-left: 4px; }
+
+    .closing-band {
+      background: var(--pale);
+      border-top: 1px solid #e9def4;
+      border-bottom: 1px solid #e9def4;
+    }
+    .closing-inner {
+      width: min(1160px, calc(100% - 40px));
+      margin: auto;
+      padding: 42px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .closing-inner h2 { margin-bottom: 7px; font-size: 25px; }
+    .closing-inner p { margin: 0; color: var(--muted); font-size: 14px; }
+    .closing-inner .button { background: var(--purple); color: #fff; white-space: nowrap; }
+
+    footer {
+      padding: 28px 20px;
+      background: var(--purple);
+      color: #e8def3;
+      text-align: center;
+      font-size: 12px;
+    }
+    footer strong { display: block; margin-bottom: 5px; color: #fff; font-size: 13px; }
+    footer p { margin: 0; }
+
+    @media (max-width: 900px) {
+      .header-inner { min-height: 76px; }
+      .nav-links { gap: 1px; }
+      .nav-links a { padding: 8px; font-size: 11px; }
+      .identity { min-width: 205px; }
+      .section-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .header-inner { width: min(100% - 28px, 1160px); flex-wrap: wrap; padding: 12px 0; }
+      .identity { min-width: 0; flex: 1; }
+      .logo-slot { width: 42px; height: 42px; }
+      .identity-copy strong { font-size: 11px; }
+      .identity-copy span { font-size: 9px; }
+      .menu-toggle { display: inline-block; }
+      .nav-links {
+        display: none;
+        width: 100%;
+        padding: 8px 0 5px;
+        justify-content: flex-start;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 8px 10px; font-size: 12px; }
+      .hero { min-height: 550px; }
+      .hero-inner { width: min(100% - 32px, 1160px); padding: 76px 0 88px; }
+      .hero::after { background: rgba(35,12,67,.78); }
+      .intro-wrap, .explore, .closing-inner { width: min(100% - 32px, 1160px); }
+      .intro-card { grid-template-columns: 1fr; padding: 26px 23px; }
+      .explore { margin: 70px auto; }
+      .section-grid { grid-template-columns: 1fr; gap: 12px; }
+      .section-card { min-height: auto; }
+      .closing-inner { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="identity" href="index.html" aria-label="BSEd-English homepage">
+        <div class="logo-pair">
+          <!-- Add the supplied official logos to the images folder using these filenames. -->
+          <div class="logo-slot">
+            <img src="images/ucn-logo.png" alt="UCN logo" onerror="this.parentElement.textContent='UCN';">
+          </div>
+          <div class="logo-slot">
+            <img src="images/college-of-education-logo.png" alt="College of Education logo" onerror="this.parentElement.textContent='COED';">
+          </div>
+        </div>
+        <div class="identity-copy">
+          <strong>UNIVERSITY OF CAMARINES NORTE</strong>
+          <span>COLLEGE OF EDUCATION</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">
+        Menu
+      </button>
+
+      <nav class="nav-links" id="main-navigation" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="careers.html">Careers</a>
+        <a href="skills.html">Skills</a>
+        <a href="activities.html">Activities</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="references.html">References</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">College of Education</p>
+        <h1>Bachelor of Secondary Education <span>Major in English</span></h1>
+        <p class="hero-description">
+          Shaping future educators through language, literature, communication,
+          and meaningful learning.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="about.html">Explore the Program</a>
+          <a class="button button-outline" href="#website-sections">View Website Sections</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro-wrap" aria-labelledby="welcome-title">
+      <div class="intro-card">
+        <div>
+          <p class="section-kicker">Welcome to BSEd-English</p>
+          <h2 id="welcome-title">Learn language. Understand literature. Inspire learners.</h2>
+          <p>
+            Discover a program that develops passionate, knowledgeable, and skilled
+            future English educators. Explore the world of language and literature
+            while preparing to inspire the next generation of learners.
+          </p>
+        </div>
+        <aside class="intro-note">
+          <strong>English connects people, cultures, and ideas.</strong>
+          <span>
+            The program highlights communication, literary understanding, and
+            teaching competencies for meaningful learning.
+          </span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="explore" id="website-sections" aria-labelledby="explore-title">
+      <div class="section-heading">
+        <p class="section-kicker">Explore the website</p>
+        <h2 id="explore-title">Get to know the program</h2>
+        <p>
+          Use the sections below to learn about the program, possible career paths,
+          student development, and the experiences of the BSEd-English community.
+        </p>
+      </div>
+
+      <div class="section-grid">
+        <a class="section-card" href="about.html">
+          <span class="card-number">01</span>
+          <h3>About the Program</h3>
+          <p>Learn about BSEd-English, its purpose, and the university's vision and mission.</p>
+          <span class="card-link">Explore section <span>→</span></span>
+        </a>
+        <a class="section-card" href="careers.html">
+          <span class="card-number">02</span>
+          <h3>Career Opportunities</h3>
+          <p>Discover career paths connected to English education and communication.</p>
+          <span class="card-link">Explore section <span>→</span></span>
+        </a>
+        <a class="section-card" href="skills.html">
+          <span class="card-number">03</span>
+          <h3>Skills and Competencies</h3>
+          <p>See the knowledge and abilities developed throughout the program.</p>
+          <span class="card-link">Explore section <span>→</span></span>
+        </a>
+        <a class="section-card" href="activities.html">
+          <span class="card-number">04</span>
+          <h3>Student Activities and Achievements</h3>
+          <p>Get a glimpse of student participation, events, and organization activities.</p>
+          <span class="card-link">Explore section <span>→</span></span>
+        </a>
+        <a class="section-card" href="gallery.html">
+          <span class="card-number">05</span>
+          <h3>Gallery</h3>
+          <p>View photographs capturing activities and memories from the community.</p>
+          <span class="card-link">Explore section <span>→</span></span>
+        </a>
+        <a class="section-card" href="references.html">
+          <span class="card-number">06</span>
+          <h3>References</h3>
+          <p>Check the sources used to prepare the information on this website.</p>
+          <span class="card-link">Explore section <span>→</span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="closing-band">
+      <div class="closing-inner">
+        <div>
+          <h2>Your journey as a future English educator starts here.</h2>
+          <p>Explore the program and discover what BSEd-English has to offer.</p>
+        </div>
+        <a class="button" href="about.html">Discover BSEd-English</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>BSEd-English | University of Camarines Norte</strong>
+    <p>College of Education · A program for future English educators</p>
+  </footer>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector("#main-navigation");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+  </script>
+</body>
+</html>
